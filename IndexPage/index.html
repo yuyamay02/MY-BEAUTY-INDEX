@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Beauty - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Reset and Typography */
+        :root {
+            --primary-color: #A0522D;
+            /* Sienna - a sophisticated earth tone */
+            --secondary-color: #F5F5DC;
+            /* Beige - soft background */
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --spacing-md: 20px;
+            --spacing-lg: 40px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--light-text);
+            padding: 15px var(--spacing-lg);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            justify-content: space-between;
+            /* To push search to the end */
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 1.8em;
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            flex-grow: 1;
+            /* Allows links to center slightly */
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: var(--primary-color);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 8px 12px;
+            font-size: 0.9em;
+            border: 1px solid #ddd;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .search-bar button {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            border: none;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #8B4513;
+            /* Darker tone for hover */
+        }
+
+        /* Hero Section (Beauty) */
+        .beauty {
+            height: 70vh;
+            /* Slightly taller hero for impact */
+            background: url('makeup.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            /* Align content to the left */
+            color: var(--light-text);
+            position: relative;
+            padding-left: 10%;
+        }
+
+        .beauty::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1));
+        }
+
+        .beauty-content {
+            z-index: 2;
+            padding: var(--spacing-md);
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .beauty h1 {
+            font-size: 4em;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .beauty p {
+            font-size: 1.4em;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: var(--spacing-lg) 5%;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: var(--spacing-lg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Video Section */
+        #video,
+        #sales-and-video {
+            text-align: center;
+            background-color: var(--light-text);
+            padding: var(--spacing-lg) 5%;
+        }
+
+        #video iframe {
+            max-width: 100%;
+            height: 500px;
+            /* Increased height for better view */
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Gallery/Product Display */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            /* Increased gap for breathing room */
+            padding: 0 5%;
+        }
+
+        .gallery-item {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--light-text);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            /* Fixed height for uniformity */
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            opacity: 0.9;
+        }
+
+
+        .caption {
+            position: static;
+            /* Move caption below the image */
+            background: none;
+            color: var(--text-color);
+            text-align: center;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Sales Chart and Map Layout */
+        #sales-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--secondary-color);
+            padding: var(--spacing-lg) 5%;
+        }
+
+        #chart-div {
+            width: 80% !important;
+            max-width: 800px;
+            height: 400px !important;
+            background: var(--light-text);
+            padding: var(--spacing-md);
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        #location-map {
+            text-align: center;
+            background-color: var(--light-text);
+        }
+
+        #map {
+            width: 90%;
+            max-width: 1200px;
+            height: 500px !important;
+            margin: 0 auto 30px auto;
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 20px 0;
+            width: 100%;
+        }
+
+        footer .social-media {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        footer .social-media a img {
+            width: 30px;
+            height: 30px;
+            filter: invert(100%);
+            transition: transform 0.3s;
+        }
+
+        footer .social-media a:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                justify-content: center;
+                margin: 10px 0;
+            }
+
+            nav li {
+                margin: 0 10px;
+            }
+
+            .search-bar {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-bar input {
+                flex-grow: 1;
+                max-width: 300px;
+            }
+
+            .beauty h1 {
+                font-size: 3em;
+            }
+
+            #chart-div {
+                width: 100% !important;
+            }
+
+            #video iframe {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .beauty {
+                padding-left: 5%;
+                height: 50vh;
+            }
+
+            .beauty h1 {
+                font-size: 2.5em;
+            }
+
+            .beauty p {
+                font-size: 1.2em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            nav li {
+                margin: 5px 10px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>My Beauty</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+                <button type="submit">Search</button>
+            </div>
+        </nav>
+    </header>
+
+
+    <section id="home" class="beauty">
+        <div class="beauty-content">
+            <h1>Look & Feel Modern</h1>
+            <p>Cosmetics By My Beauty</p>
+        </div>
+    </section>
+
+
+    <section id="video">
+        <h2>Let's Show Your Beauty</h2>
+        <iframe width="2117" height="890" src="https://www.youtube.com/embed/H84bX7imbJs"
+            title="BEGINNER DOUYIN MAKEUP ♡ Everyday Chinese Douyin Makeup for Beginners" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section class="product-gallery">
+        <h2>Our Collections</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="eye.jpg" alt="Eye Makeup">
+                <div class="caption">Eye Makeup</div>
+            </div>
+            <div class="gallery-item">
+                <img src="skincare.jpg" alt="Skincare">
+                <div class="caption">Skincare</div>
+            </div>
+            <div class="gallery-item">
+                <img src="foundation.jpg" alt="Foundation">
+                <div class="caption">Foundation</div>
+            </div>
+            <div class="gallery-item">
+                <img src="lipsticks.jpg" alt="Lipsticks">
+                <div class="caption">Lipsticks</div>
+            </div>
+            <div class="gallery-item">
+                <img src="perfume.jpg" alt="Perfume">
+                <div class="caption">Perfume</div>
+            </div>
+            <div class="gallery-item">
+                <img src="puff.jpg" alt="Cosmetics">
+                <div class="caption">Cosmetics</div>
+            </div>
+            <div class="gallery-item">
+                <img src="bronzer.jpg" alt="Bronzer">
+                <div class="caption">Bronzer</div>
+            </div>
+            <div class="gallery-item">
+                <img src="blush.jpg" alt="Blush">
+                <div class="caption">Blush</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sales-chart">
+        <h2>Sales Performance</h2>
+        <div id="chart-div"></div>
+    </section>
+
+    <section id="location-map">
+        <h2>Our Store Location</h2>
+        <div id="map"></div>
+    </section>
+
+
+    <footer>
+        <div class="social-media">
+            <a href="https://www.facebook.com" target="_blank"><img src="fb.png" alt="Facebook"></a>
+            <a href="https://www.instagram.com" target="_blank"><img src="ig.jpg" alt="Instagram"></a>
+            <a href="https://line.me" target="_blank"><img src="line.png" alt="Line"></a>
+        </div>
+        <p>&copy; 2025 My Beauty. All rights reserved.</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+
+        google.charts.load('current', {
+            'packages': ['corechart'],
+        });
+
+
+        google.charts.setOnLoadCallback(drawChart);
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Year', 'Sales'],
+                ['2013', 1000],
+                ['2014', 1170],
+                ['2015', 660],
+                ['2016', 1030]
+            ]);
+
+            var options = {
+                title: 'My Beauty Sales Over Time',
+                curveType: 'function',
+                legend: { position: 'bottom' },
+                colors: ['#A0522D'], /* Use primary color */
+                backgroundColor: 'F5F5DC',
+                fontName: 'Montserrat'
+            };
+
+            var chart = new google.visualization.LineChart(document.getElementById('chart-div'));
+            chart.draw(data, options);
+        }
+    </script>
+
+
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap"></script>
+
+    <script>
+        function initMap() {
+            var location = { lat: 14.0377, lng: 100.6082 };
+            var map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 15,
+                center: location
+            });
+            var marker = new google.maps.Marker({
+                position: location,
+                map: map,
+                title: 'My Beauty Store'
+            });
+        }
+    </script>
+</body>
+
+</html>
